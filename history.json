@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-05-10 11:35:53",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "Below is a list of project topics from which you can select your project. PROJECT KYA HAI. Jo interf...",
+    "mode": "extractive",
+    "compression": 74.8,
+    "original_words": 706,
+    "summary_words": 178
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-05-10 11:38:57",
+    "original_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "summary_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "mode": "abstractive",
+    "compression": 91.0,
+    "original_words": 166,
+    "summary_words": 15
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-05-10 11:42:06",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "COURSE TITLE. NATURAL LANGUAGE PROCESSING COURSE CODE. 10 5 2026 Course Instructor. Below is a list ...",
+    "mode": "extractive",
+    "compression": 75.1,
+    "original_words": 229,
+    "summary_words": 57
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-05-10 11:42:19",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "NATURAL LANGUAGE PROCESSING COURSE CODE. 10 5 2026 Course Instructor. Below is a list of project top...",
+    "mode": "extractive",
+    "compression": 83.8,
+    "original_words": 229,
+    "summary_words": 37
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-05-10 11:42:24",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "NATURAL LANGUAGE PROCESSING COURSE CODE 10 marks CEP ATTRIBUTES CEP Question CLO 4 In this assignmen...",
+    "mode": "abstractive",
+    "compression": 61.6,
+    "original_words": 229,
+    "summary_words": 88
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-05-14 08:44:57",
+    "original_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "summary_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "mode": "extractive",
+    "compression": 81.3,
+    "original_words": 166,
+    "summary_words": 31
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-05-14 08:45:09",
+    "original_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "summary_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "mode": "extractive",
+    "compression": 61.4,
+    "original_words": 166,
+    "summary_words": 64
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-05-14 08:45:14",
+    "original_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "summary_preview": "Pakistan and China have signed several new economic cooperation agreements, further strengthening th...",
+    "mode": "abstractive",
+    "compression": 91.0,
+    "original_words": 166,
+    "summary_words": 15
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-05-14 08:53:48",
+    "original_preview": "Artificial Intelligence technology is rapidly transforming how various industries operate. In health...",
+    "summary_preview": "Many countries are now developing national AI strategies to address these concerns while maximizing ...",
+    "mode": "abstractive",
+    "compression": 86.7,
+    "original_words": 150,
+    "summary_words": 20
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-05-14 08:54:17",
+    "original_preview": "Artificial Intelligence technology is rapidly transforming how various industries operate. In health...",
+    "summary_preview": "Artificial Intelligence technology is rapidly transforming how various industries operate.",
+    "mode": "abstractive",
+    "compression": 93.3,
+    "original_words": 150,
+    "summary_words": 10
+  },
+  {
+    "id": 11,
+    "timestamp": "2026-05-14 08:54:24",
+    "original_preview": "Artificial Intelligence technology is rapidly transforming how various industries operate. In health...",
+    "summary_preview": "Artificial Intelligence technology is rapidly transforming how various industries operate In finance...",
+    "mode": "abstractive",
+    "compression": 84.0,
+    "original_words": 150,
+    "summary_words": 24
+  },
+  {
+    "id": 12,
+    "timestamp": "2026-05-14 09:22:51",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "10 marks CEP ATTRIBUTES CEP Question CLO 4 In this assignment, you are required to design, develop, ...",
+    "mode": "abstractive",
+    "compression": 82.5,
+    "original_words": 229,
+    "summary_words": 40
+  },
+  {
+    "id": 13,
+    "timestamp": "2026-05-14 09:22:57",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "NATURAL LANGUAGE PROCESSING COURSE CODE.",
+    "mode": "abstractive",
+    "compression": 97.8,
+    "original_words": 229,
+    "summary_words": 5
+  },
+  {
+    "id": 14,
+    "timestamp": "2026-05-14 09:23:03",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "NATURAL LANGUAGE PROCESSING COURSE CODE 10 marks CEP ATTRIBUTES CEP Question CLO 4 In this assignmen...",
+    "mode": "abstractive",
+    "compression": 61.6,
+    "original_words": 229,
+    "summary_words": 88
+  },
+  {
+    "id": 15,
+    "timestamp": "2026-05-14 09:23:46",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "10 marks CEP ATTRIBUTES CEP Question CLO 4 In this assignment, you are required to design, develop, ...",
+    "mode": "abstractive",
+    "compression": 82.5,
+    "original_words": 229,
+    "summary_words": 40
+  },
+  {
+    "id": 16,
+    "timestamp": "2026-05-14 09:23:55",
+    "original_preview": "COURSE TITLE:      NATURAL LANGUAGE PROCESSING\t\tCOURSE CODE: CSC 441\nClass:\t                       B...",
+    "summary_preview": "NATURAL LANGUAGE PROCESSING COURSE CODE.",
+    "mode": "abstractive",
+    "compression": 97.8,
+    "original_words": 229,
+    "summary_words": 5
+  },
+  {
+    "id": 17,
+    "timestamp": "2026-05-14 09:26:15",
+    "original_preview": "Skip to content\ne-grammar book\ne-grammar book\ne-grammar\ne-vocabulary\nIdioms & Phrases\nBlog\nAbout Us\n...",
+    "summary_preview": "Skip to content e-grammar book e-grammar book e-grammar e-vocabulary Idioms Phrases Blog About Us Eg...",
+    "mode": "abstractive",
+    "compression": 86.7,
+    "original_words": 1323,
+    "summary_words": 176
+  },
+  {
+    "id": 18,
+    "timestamp": "2026-05-14 09:26:31",
+    "original_preview": "Skip to content\ne-grammar book\ne-grammar book\ne-grammar\ne-vocabulary\nIdioms & Phrases\nBlog\nAbout Us\n...",
+    "summary_preview": "Skip to content e-grammar book e-grammar book e-grammar e-vocabulary Idioms Phrases Blog About Us Eg...",
+    "mode": "abstractive",
+    "compression": 74.1,
+    "original_words": 1323,
+    "summary_words": 343
+  },
+  {
+    "id": 19,
+    "timestamp": "2026-05-14 09:26:39",
+    "original_preview": "Skip to content\ne-grammar book\ne-grammar book\ne-grammar\ne-vocabulary\nIdioms & Phrases\nBlog\nAbout Us\n...",
+    "summary_preview": "Skip to content e-grammar book e-grammar book e-grammar e-vocabulary Idioms Phrases Blog About Us Eg...",
+    "mode": "abstractive",
+    "compression": 86.7,
+    "original_words": 1323,
+    "summary_words": 176
+  },
+  {
+    "id": 20,
+    "timestamp": "2026-05-14 09:26:46",
+    "original_preview": "Skip to content\ne-grammar book\ne-grammar book\ne-grammar\ne-vocabulary\nIdioms & Phrases\nBlog\nAbout Us\n...",
+    "summary_preview": "Skip to content e-grammar book e-grammar book e-grammar e-vocabulary Idioms Phrases Blog About Us Eg...",
+    "mode": "abstractive",
+    "compression": 96.7,
+    "original_words": 1323,
+    "summary_words": 44
+  }
+]

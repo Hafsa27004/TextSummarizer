@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Summarization System | NLP Assignment 3</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            transition: all 0.3s ease;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* LIGHT MODE COLORS */
+        body.light-mode {
+            background: #f0f4f8;
+        }
+        
+        body.light-mode .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        body.light-mode .header h1 {
+            color: #1e293b;
+        }
+        
+        body.light-mode .card {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        body.light-mode .card-header {
+            background: #0f3460;
+            color: white;
+        }
+        
+        body.light-mode .mode-btn {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: #e2e8f0;
+        }
+        
+        body.light-mode .mode-btn.active {
+            background: #0f3460;
+            color: white;
+        }
+        
+        body.light-mode .preset-btn {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        
+        body.light-mode .preset-btn.active {
+            background: #e94560;
+            color: white;
+        }
+        
+        body.light-mode .language-select {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: #e2e8f0;
+        }
+        
+        body.light-mode textarea {
+            background: #f8fafc;
+            color: #1e293b;
+            border-color: #e2e8f0;
+        }
+        
+        body.light-mode .summary-box {
+            background: #f8fafc;
+            color: #1e293b;
+            border-color: #e2e8f0;
+        }
+        
+        body.light-mode .keywords-box {
+            background: #eef2ff;
+        }
+        
+        body.light-mode .keyword-tag {
+            background: #0f3460;
+            color: white;
+        }
+        
+        body.light-mode .stat-card {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        
+        body.light-mode .stat-value {
+            color: #0f3460;
+        }
+        
+        body.light-mode .stat-label {
+            color: #64748b;
+        }
+        
+        body.light-mode .chart-container {
+            background: #f1f5f9;
+        }
+        
+        body.light-mode .nlp-card {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+        }
+        
+        body.light-mode .nlp-card h4 {
+            color: #0f3460;
+        }
+        
+        body.light-mode .history-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        
+        body.light-mode .history-item:hover {
+            background: #e2e8f0;
+        }
+        
+        body.light-mode .rouge-box {
+            background: #f1f5f9;
+        }
+        
+        body.light-mode .rouge-value {
+            color: #0f3460;
+        }
+        
+        body.light-mode .footer {
+            color: #64748b;
+        }
+        
+        /* DARK MODE COLORS */
+        body.dark-mode {
+            background: #0a0a0a;
+        }
+        
+        body.dark-mode .header {
+            background: #1a1a2e;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        body.dark-mode .header h1 {
+            color: #e2e8f0;
+        }
+        
+        body.dark-mode .card {
+            background: #1a1a2e;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border: 1px solid #2a2a4a;
+        }
+        
+        body.dark-mode .card-header {
+            background: #16213e;
+            color: #e2e8f0;
+            border-bottom: 1px solid #0f3460;
+        }
+        
+        body.dark-mode .mode-btn {
+            background: #2a2a4a;
+            color: #cbd5e1;
+            border-color: #3a3a5a;
+        }
+        
+        body.dark-mode .mode-btn.active {
+            background: #0f3460;
+            color: white;
+            border-color: #0f3460;
+        }
+        
+        body.dark-mode .preset-btn {
+            background: #2a2a4a;
+            color: #cbd5e1;
+        }
+        
+        body.dark-mode .preset-btn.active {
+            background: #e94560;
+            color: white;
+        }
+        
+        body.dark-mode .language-select {
+            background: #2a2a4a;
+            color: #cbd5e1;
+            border-color: #3a3a5a;
+        }
+        
+        body.dark-mode textarea {
+            background: #0f0f23;
+            color: #e2e8f0;
+            border-color: #2a2a4a;
+        }
+        
+        body.dark-mode textarea:focus {
+            border-color: #0f3460;
+        }
+        
+        body.dark-mode .summary-box {
+            background: #0f0f23;
+            color: #e2e8f0;
+            border-color: #2a2a4a;
+        }
+        
+        body.dark-mode .keywords-box {
+            background: #16213e;
+            border: 1px solid #0f3460;
+        }
+        
+        body.dark-mode .keyword-tag {
+            background: #e94560;
+            color: white;
+        }
+        
+        body.dark-mode .stat-card {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+        }
+        
+        body.dark-mode .stat-value {
+            color: #60a5fa;
+        }
+        
+        body.dark-mode .stat-label {
+            color: #94a3b8;
+        }
+        
+        body.dark-mode .chart-container {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+        }
+        
+        body.dark-mode .nlp-card {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+        }
+        
+        body.dark-mode .nlp-card h4 {
+            color: #e94560;
+        }
+        
+        body.dark-mode .nlp-card p {
+            color: #94a3b8;
+        }
+        
+        body.dark-mode .nlp-card:hover {
+            background: #16213e;
+            border-color: #e94560;
+        }
+        
+        /* HISTORY FIXED FOR DARK MODE */
+        body.dark-mode .history-list {
+            background: transparent;
+        }
+        
+        body.dark-mode .history-item {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+            margin-bottom: 10px;
+            border-radius: 12px;
+        }
+        
+        body.dark-mode .history-item:hover {
+            background: #16213e;
+            border-color: #0f3460;
+            transform: translateX(5px);
+        }
+        
+        body.dark-mode .history-item strong {
+            color: #60a5fa;
+        }
+        
+        body.dark-mode .history-item .preview {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        body.light-mode .history-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 10px;
+            border-radius: 12px;
+        }
+        
+        body.light-mode .history-item:hover {
+            background: #e2e8f0;
+            transform: translateX(5px);
+        }
+        
+        body.light-mode .history-item strong {
+            color: #0f3460;
+        }
+        
+        body.dark-mode .rouge-box {
+            background: #0f0f23;
+            border: 1px solid #2a2a4a;
+        }
+        
+        body.dark-mode .rouge-value {
+            color: #60a5fa;
+        }
+        
+        body.dark-mode .footer {
+            color: #64748b;
+        }
+        
+        body.dark-mode .primary-btn {
+            background: #0f3460;
+        }
+        
+        body.dark-mode .primary-btn:hover {
+            background: #1a4a7a;
+        }
+        
+        body.dark-mode .secondary-btn {
+            background: #2a2a4a;
+        }
+        
+        body.dark-mode .secondary-btn:hover {
+            background: #3a3a5a;
+        }
+        
+        body.dark-mode .sample-btn {
+            background: #2a2a4a;
+            color: #cbd5e1;
+        }
+        
+        body.dark-mode .sample-btn:hover {
+            background: #3a3a5a;
+        }
+        
+        body.dark-mode .theme-toggle {
+            background: #e94560;
+        }
+        
+        /* COMMON STYLES */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #0f3460;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .card-header {
+            padding: 18px 22px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 22px;
+        }
+        
+        .mode-toggle {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid;
+        }
+        
+        .preset-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .preset-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .language-select {
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 2px solid;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+            min-height: 250px;
+        }
+        
+        textarea:focus {
+            outline: none;
+        }
+        
+        .primary-btn {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .primary-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .secondary-btn {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .secondary-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .sample-buttons {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .sample-btn {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .sample-btn:hover {
+            transform: translateY(-1px);
+        }
+        
+        .summary-box {
+            padding: 16px;
+            border-radius: 12px;
+            min-height: 200px;
+            max-height: 250px;
+            overflow-y: auto;
+            font-size: 14px;
+            line-height: 1.6;
+            border: 2px solid;
+        }
+        
+        .keywords-box {
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .keyword-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 25px;
+            font-size: 12px;
+            margin: 4px;
+        }
+        
+        .stats-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-card {
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .chart-container {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+        }
+        
+        .chart-wrapper {
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        
+        canvas {
+            max-height: 220px !important;
+            width: 100% !important;
+        }
+        
+        .nlp-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .nlp-card {
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nlp-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .nlp-card h4 {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .nlp-card p {
+            font-size: 12px;
+            display: none;
+            line-height: 1.4;
+            margin-top: 8px;
+        }
+        
+        .nlp-card.active p {
+            display: block;
+        }
+        
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .rouge-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            gap: 15px;
+        }
+        
+        .rouge-box {
+            text-align: center;
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+        }
+        
+        .rouge-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #0f3460;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+        
+        body.dark-mode .spinner {
+            border-color: #2a2a4a;
+            border-top-color: #e94560;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-msg {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        .success-msg {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+            font-size: 0.75rem;
+        }
+        
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 1000px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .nlp-cards {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Tick indicator */
+        .tick {
+            display: inline-block;
+            margin-left: 5px;
+            font-size: 14px;
+        }
+        
+        .mode-btn.active .tick,
+        .preset-btn.active .tick {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <button class="theme-toggle" id="themeToggle">Light Mode</button>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Text Summarization System</h1>
+        </div>
+        
+        <div class="main-grid">
+            <!-- Input Card -->
+            <div class="card">
+                <div class="card-header">
+                    Input Document
+                </div>
+                <div class="card-body">
+                    <div class="mode-toggle">
+                        <div class="mode-btn active" data-mode="extractive">
+                            Extractive Summary <span class="tick">✓</span>
+                        </div>
+                        <div class="mode-btn" data-mode="abstractive">
+                            Abstractive Summary <span class="tick"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="preset-buttons">
+                        <button class="preset-btn" data-preset="short">Short (15%) <span class="tick"></span></button>
+                        <button class="preset-btn active" data-preset="medium">Medium (30%) <span class="tick">✓</span></button>
+                        <button class="preset-btn" data-preset="detailed">Detailed (45%) <span class="tick"></span></button>
+                    </div>
+                    
+                    <select id="languageSelect" class="language-select">
+                        <option value="english">English</option>
+                    </select>
+                    
+                    <textarea id="inputText" placeholder="Paste your English text here... (Minimum 50 characters)"></textarea>
+                    
+                    <div class="flex-center" style="margin-top: 15px;">
+                        <button class="primary-btn" id="summarizeBtn">Generate Summary</button>
+                        <button class="secondary-btn" id="clearBtn">Clear All</button>
+                    </div>
+                    
+                    <div class="sample-buttons">
+                        <button class="sample-btn" data-sample="news">Sample News</button>
+                        <button class="sample-btn" data-sample="report">Sample Report</button>
+                        <button class="secondary-btn" id="uploadBtn">Upload File</button>
+                        <input type="file" id="fileInput" accept=".txt,.pdf,.docx" style="display: none;">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Output Card -->
+            <div class="card">
+                <div class="card-header">
+                    Generated Summary
+                </div>
+                <div class="card-body">
+                    <div id="loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>Processing your text...</p>
+                    </div>
+                    
+                    <div id="summaryArea">
+                        <div class="summary-box" id="summaryText">Your summary will appear here...</div>
+                        
+                        <div id="keywordsArea" style="display: none;">
+                            <div class="keywords-box" id="keywordsContainer"></div>
+                        </div>
+                        
+                        <div id="statsPanel" style="display: none;">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-value" id="origWords">0</div>
+                                    <div class="stat-label">Original Words</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="summWords">0</div>
+                                    <div class="stat-label">Summary Words</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="compressPct">0%</div>
+                                    <div class="stat-label">Compression</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="procTimeSec">0s</div>
+                                    <div class="stat-label">Time</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container" id="chartContainer" style="display: none;">
+                            <h4 style="margin-bottom: 15px;">Word Distribution</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="compressionChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="primary-btn" id="copyBtn" style="flex:1;">Copy to Clipboard</button>
+                            <button class="primary-btn" id="downloadBtn" style="flex:1;">Download Summary</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NLP Techniques -->
+        <div class="card" style="margin-top: 25px;">
+            <div class="card-header">NLP Techniques Used</div>
+            <div class="card-body">
+                <div class="nlp-cards">
+                    <div class="nlp-card">
+                        <h4>1. Tokenization</h4>
+                        <p>Breaking text into individual words or tokens. Used for preprocessing input text.</p>
+                    </div>
+                    <div class="nlp-card">
+                        <h4>2. Stopword Removal</h4>
+                        <p>Removing common words like "the", "and", "is", "of", "to" that don't carry meaningful information.</p>
+                    </div>
+                    <div class="nlp-card">
+                        <h4>3. TF-IDF</h4>
+                        <p>Term Frequency-Inverse Document Frequency. Measures word importance. Used for keyword extraction and sentence scoring.</p>
+                    </div>
+                    <div class="nlp-card">
+                        <h4>4. Cosine Similarity</h4>
+                        <p>Measures similarity between two sentences. Used for removing redundant sentences from summary.</p>
+                    </div>
+                    <div class="nlp-card">
+                        <h4>5. Sentence Ranking</h4>
+                        <p>Scoring sentences based on TF-IDF weights. First sentence gets 30% bonus, last sentence gets 15% bonus.</p>
+                    </div>
+                    <div class="nlp-card">
+                        <h4>6. ROUGE Evaluation</h4>
+                        <p>ROUGE-1 (unigram match), ROUGE-2 (bigram match), ROUGE-L (longest common subsequence). Used to check summary quality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- History and Evaluation -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 25px;">
+            <div class="card">
+                <div class="card-header">
+                    Recent History
+                    <button id="clearHistoryBtn" style="background: #475569; padding: 5px 12px; font-size: 12px; margin-left: 10px; border-radius: 8px; border: none; cursor: pointer;">Clear</button>
+                </div>
+                <div class="card-body">
+                    <div id="historyList" class="history-list">
+                        <p style="text-align: center; padding: 20px;">No history yet.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">ROUGE Evaluation</div>
+                <div class="card-body">
+                    <textarea id="referenceText" rows="3" placeholder="Paste reference summary here..." style="width: 100%; margin-bottom: 12px;"></textarea>
+                    <div class="flex-center">
+                        <button class="primary-btn" id="evaluateBtn">Compute ROUGE Scores</button>
+                    </div>
+                    <div id="evalPanel" style="display: none; margin-top: 15px;">
+                        <div class="rouge-container">
+                            <div class="rouge-box">
+                                <div class="rouge-value" id="rouge1Score">0.000</div>
+                                <div>ROUGE-1</div>
+                            </div>
+                            <div class="rouge-box">
+                                <div class="rouge-value" id="rouge2Score">0.000</div>
+                                <div>ROUGE-2</div>
+                            </div>
+                            <div class="rouge-box">
+                                <div class="rouge-value" id="rougeLScore">0.000</div>
+                                <div>ROUGE-L</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="evalMsg"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Developed for Natural Language Processing Course Assignment 3 | Instructor: Engr Reema Qaiser Khan
+        </div>
+    </div>
+    
+    <script>
+        const inputText = document.getElementById('inputText');
+        const summarizeBtn = document.getElementById('summarizeBtn');
+        const evaluateBtn = document.getElementById('evaluateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileInput = document.getElementById('fileInput');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+        const loadingDiv = document.getElementById('loading');
+        const summaryText = document.getElementById('summaryText');
+        const summaryArea = document.getElementById('summaryArea');
+        const statsPanel = document.getElementById('statsPanel');
+        const keywordsArea = document.getElementById('keywordsArea');
+        const keywordsContainer = document.getElementById('keywordsContainer');
+        const evalPanel = document.getElementById('evalPanel');
+        const referenceText = document.getElementById('referenceText');
+        const chartContainer = document.getElementById('chartContainer');
+        const historyList = document.getElementById('historyList');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        let currentSummary = '';
+        let currentMode = 'extractive';
+        let currentPreset = 'medium';
+        let compressionChart = null;
+        
+        // Theme Toggle
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('light-mode');
+            document.body.classList.toggle('dark-mode');
+            this.textContent = document.body.classList.contains('light-mode') ? 'Dark Mode' : 'Light Mode';
+        });
+        
+        // Mode Toggle with tick
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.mode-btn').forEach(b => {
+                    b.classList.remove('active');
+                    const tick = b.querySelector('.tick');
+                    if (tick) tick.textContent = '';
+                });
+                this.classList.add('active');
+                const tick = this.querySelector('.tick');
+                if (tick) tick.textContent = '✓';
+                currentMode = this.getAttribute('data-mode');
+            });
+        });
+        
+        // Preset Buttons with tick
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.preset-btn').forEach(b => {
+                    b.classList.remove('active');
+                    const tick = b.querySelector('.tick');
+                    if (tick) tick.textContent = '';
+                });
+                this.classList.add('active');
+                const tick = this.querySelector('.tick');
+                if (tick) tick.textContent = '✓';
+                currentPreset = this.getAttribute('data-preset');
+            });
+        });
+        
+        // NLP Cards
+        document.querySelectorAll('.nlp-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+        
+        // File Upload
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const formData = new FormData();
+            formData.append('file', file);
+            try {
+                const response = await fetch('/upload', { method: 'POST', body: formData });
+                const data = await response.json();
+                if (data.success) {
+                    inputText.value = data.text;
+                    alert('File loaded: ' + data.length + ' characters');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+        
+        // Load History
+        async function loadHistory() {
+            try {
+                const response = await fetch('/history');
+                const data = await response.json();
+                if (data.success && data.history && data.history.length > 0) {
+                    historyList.innerHTML = data.history.slice().reverse().map(item => `
+                        <div class="history-item">
+                            <strong>${item.timestamp}</strong>
+                            <div>Mode: ${item.mode} | Compression: ${item.compression}%</div>
+                            <div class="preview">${item.original_preview}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    historyList.innerHTML = '<p style="text-align: center; padding: 20px;">No history yet.</p>';
+                }
+            } catch (error) {
+                console.log('History error:', error);
+            }
+        }
+        
+        clearHistoryBtn.addEventListener('click', async () => {
+            await fetch('/clear_history', { method: 'POST' });
+            loadHistory();
+        });
+        
+        // Summarize
+        summarizeBtn.addEventListener('click', async function() {
+            const text = inputText.value.trim();
+            if (!text) { alert('Please enter text'); return; }
+            if (text.length < 50) { alert('Minimum 50 characters required'); return; }
+            
+            loadingDiv.style.display = 'block';
+            summaryArea.style.display = 'none';
+            statsPanel.style.display = 'none';
+            keywordsArea.style.display = 'none';
+            evalPanel.style.display = 'none';
+            chartContainer.style.display = 'none';
+            
+            try {
+                const response = await fetch('/summarize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text, mode: currentMode, preset: currentPreset, language: 'english' })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentSummary = data.summary;
+                    summaryText.innerHTML = data.summary;
+                    document.getElementById('origWords').textContent = data.original_words;
+                    document.getElementById('summWords').textContent = data.summary_words;
+                    document.getElementById('compressPct').textContent = data.compression + '%';
+                    document.getElementById('procTimeSec').textContent = data.processing_time + 's';
+                    statsPanel.style.display = 'block';
+                    
+                    if (data.keywords && data.keywords.length > 0) {
+                        keywordsContainer.innerHTML = '<strong>Key Topics:</strong> ' + data.keywords.map(k => `<span class="keyword-tag">${k}</span>`).join('');
+                        keywordsArea.style.display = 'block';
+                    }
+                    
+                    if (compressionChart) compressionChart.destroy();
+                    const ctx = document.getElementById('compressionChart').getContext('2d');
+                    compressionChart = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Summary Words', 'Removed Words'],
+                            datasets: [{
+                                data: [data.summary_words, data.original_words - data.summary_words],
+                                backgroundColor: ['#0f3460', '#e94560']
+                            }]
+                        },
+                        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom' } } }
+                    });
+                    chartContainer.style.display = 'block';
+                    summaryArea.style.display = 'block';
+                    loadHistory();
+                } else {
+                    summaryText.innerHTML = '<div class="error-msg">Error: ' + data.error + '</div>';
+                    summaryArea.style.display = 'block';
+                }
+            } catch (error) {
+                summaryText.innerHTML = '<div class="error-msg">Error: ' + error.message + '</div>';
+                summaryArea.style.display = 'block';
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        });
+        
+        // Copy
+        copyBtn.addEventListener('click', () => {
+            if (!currentSummary) { alert('Generate summary first'); return; }
+            navigator.clipboard.writeText(currentSummary);
+            alert('Copied!');
+        });
+        
+        // Download
+        downloadBtn.addEventListener('click', async () => {
+            if (!currentSummary) { alert('Generate summary first'); return; }
+            const response = await fetch('/download', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ summary: currentSummary, filename: 'summary.txt' })
+            });
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'summary.txt';
+            a.click();
+        });
+        
+        // Evaluate
+        evaluateBtn.addEventListener('click', async () => {
+            const candidate = currentSummary;
+            const reference = referenceText.value.trim();
+            if (!candidate) { alert('Generate summary first'); return; }
+            if (!reference) { alert('Enter reference summary'); return; }
+            const response = await fetch('/evaluate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ candidate, reference })
+            });
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById('rouge1Score').textContent = data.rouge_1_f1.toFixed(3);
+                document.getElementById('rouge2Score').textContent = data.rouge_2_f1.toFixed(3);
+                document.getElementById('rougeLScore').textContent = data.rouge_l_f1.toFixed(3);
+                evalPanel.style.display = 'block';
+                document.getElementById('evalMsg').innerHTML = '<div class="success-msg">Evaluation completed</div>';
+            } else {
+                document.getElementById('evalMsg').innerHTML = '<div class="error-msg">Error: ' + data.error + '</div>';
+            }
+        });
+        
+        // Sample buttons
+        document.querySelectorAll('.sample-btn[data-sample]').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const response = await fetch('/sample/' + this.getAttribute('data-sample'));
+                const data = await response.json();
+                if (data.success) inputText.value = data.text;
+            });
+        });
+        
+        // Clear
+        clearBtn.addEventListener('click', () => {
+            inputText.value = '';
+            summaryText.innerHTML = 'Your summary will appear here...';
+            referenceText.value = '';
+            statsPanel.style.display = 'none';
+            keywordsArea.style.display = 'none';
+            evalPanel.style.display = 'none';
+            chartContainer.style.display = 'none';
+            currentSummary = '';
+            summaryArea.style.display = 'block';
+        });
+        
+        loadHistory();
+    </script>
+</body>
+</html>
